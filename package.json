@@ -57,7 +57,7 @@
     "@urql/exchange-persisted": "^5.0.1",
     "@wojtekmaj/react-recaptcha-v3": "^0.1.4",
     "astro": "^5.18.1",
-    "astro-icon": "^1.1.5",
+    "astro-icon": "^1.2.0",
     "astro-social-share": "^2.2.0",
     "chart.js": "^4.4.9",
     "class-variance-authority": "^0.7.1",
@@ -78,9 +78,9 @@
     "sanity": "^4.4.0",
     "sanity-plugin-media": "^4.0.0",
     "sanity-plugin-simpler-color-input": "^3.1.1",
-    "serialize-javascript": "^6.0.2",
-    "styled-components": "^6.1.18",
-    "zod": "^4.1.5"
+    "serialize-javascript": "^7.1.4",
+    "styled-components": "^6.7.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.5",
@@ -111,10 +111,10 @@
     "type-fest": "^5.1.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.32.1",
-    "vitest": "^4.1.6"
+    "vitest": "^4.1.12"
   },
   "resolutions": {
     "@graphql-codegen/client-preset@npm:^5.0.0": "patch:@graphql-codegen/client-preset@npm%3A5.1.0#~/.yarn/patches/@graphql-codegen-client-preset-npm-5.1.0-3453453975.patch",
-    "axios": "1.12.2"
+    "postcss-selector-parser@npm:6.0.10": "^6.1.6"
   }
 }
