@@ -1,0 +1,253 @@
+{
+  "plain": {
+    "blocks": [
+      {
+        "type": "paragraph",
+        "data": {
+          "text": "Hello world"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "children": [
+          {
+            "_type": "span",
+            "text": "Hello world",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "bold_italic": {
+    "blocks": [
+      {
+        "type": "paragraph",
+        "data": {
+          "text": "A <b>bold</b> and <i>italic</i> and <b><i>both</i></b> word"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "children": [
+          {
+            "_type": "span",
+            "text": "A ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "text": "bold",
+            "marks": ["strong"]
+          },
+          {
+            "_type": "span",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "text": "italic",
+            "marks": ["em"]
+          },
+          {
+            "_type": "span",
+            "text": " and ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "text": "both",
+            "marks": ["em", "strong"]
+          },
+          {
+            "_type": "span",
+            "text": " word",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "entities": {
+    "blocks": [
+      {
+        "type": "paragraph",
+        "data": {
+          "text": "Fish &amp; chips&nbsp;now &lt;3 &quot;q&quot;"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "children": [
+          {
+            "_type": "span",
+            "text": "Fish & chips\u00a0now <3 \"q\"",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "header": {
+    "blocks": [
+      {
+        "type": "header",
+        "data": {
+          "text": "Title <i>here</i>",
+          "level": 2
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "h2",
+        "children": [
+          {
+            "_type": "span",
+            "text": "Title ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "text": "here",
+            "marks": ["em"]
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "list_unordered": {
+    "blocks": [
+      {
+        "type": "list",
+        "data": {
+          "style": "unordered",
+          "items": ["one", "two <b>bold</b>"]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "children": [
+          {
+            "_type": "span",
+            "text": "one",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      },
+      {
+        "_type": "block",
+        "style": "normal",
+        "listItem": "bullet",
+        "level": 1,
+        "children": [
+          {
+            "_type": "span",
+            "text": "two ",
+            "marks": []
+          },
+          {
+            "_type": "span",
+            "text": "bold",
+            "marks": ["strong"]
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "list_ordered": {
+    "blocks": [
+      {
+        "type": "list",
+        "data": {
+          "style": "ordered",
+          "items": ["first", "second"]
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "children": [
+          {
+            "_type": "span",
+            "text": "first",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      },
+      {
+        "_type": "block",
+        "style": "normal",
+        "listItem": "number",
+        "level": 1,
+        "children": [
+          {
+            "_type": "span",
+            "text": "second",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "unknown_type": {
+    "blocks": [
+      {
+        "type": "delimiter",
+        "data": {}
+      },
+      {
+        "type": "paragraph",
+        "data": {
+          "text": "after"
+        }
+      }
+    ],
+    "expected": [
+      {
+        "_type": "block",
+        "style": "normal",
+        "children": [
+          {
+            "_type": "span",
+            "text": "after",
+            "marks": []
+          }
+        ],
+        "markDefs": []
+      }
+    ]
+  },
+  "empty": {
+    "blocks": [],
+    "expected": []
+  }
+}
