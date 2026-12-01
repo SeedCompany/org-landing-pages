@@ -26,5 +26,4 @@ export const createInvestor = z.object({
 // Check if the schema conforms to the GraphQL input type
 
 const _conformsToGQLInput: CreateInvestor | undefined = undefined as
-  | z.input<typeof createInvestor>
-  | undefined;
+  z.input<typeof createInvestor> | undefined;
