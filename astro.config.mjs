@@ -34,6 +34,12 @@ export default defineConfig({
     }),
   ],
   vite: {
+    build: {
+      // Vite 8 minifies CSS with Lightning CSS, which emits range media queries
+      // (`width>=768px`) for Astro's `esnext` client target. Safari/iOS < 16.4 ignores
+      // those, so keep the CSS browser floor we had before Astro 7.
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
+    },
     plugins: [
       // @astrojs/react 7 dropped its `babel` option.
       babel({ plugins: [graphql] }),
