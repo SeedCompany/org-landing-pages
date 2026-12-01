@@ -1,4 +1,8 @@
-import { ButtonLink } from '~/common/ui';
+// Import directly, not from the `~/common/ui` barrel. This renders inside a
+// client:only island, and Astro attaches CSS to such pages from every module
+// in the island's import graph, even tree-shaken ones. The barrel reaches
+// Headless UI's deps, which share a chunk with Sanity Studio's global CSS.
+import { ButtonLink } from '~/common/ui/button-link';
 import { graphql } from '~/graphql';
 import { calcGtlFunding } from './_funding';
 

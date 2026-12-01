@@ -7,4 +7,8 @@ export default defineCliConfig({
     dataset: env.PUBLIC_SANITY_DATASET,
   },
   autoUpdates: true,
+  typegen: {
+    schema: './src/integrations/sanity/generated/schema.json',
+    generates: './src/integrations/sanity/generated/sanity.types.ts',
+  },
 });

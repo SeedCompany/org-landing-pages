@@ -585,8 +585,7 @@ export default defineType({
                 Rule.custom(
                   (
                     value:
-                      | { heading?: string; linkText?: string; projects?: unknown[] }
-                      | undefined,
+                      { heading?: string; linkText?: string; projects?: unknown[] } | undefined,
                   ) => {
                     if (!value) return true;
                     const inUse = Boolean(

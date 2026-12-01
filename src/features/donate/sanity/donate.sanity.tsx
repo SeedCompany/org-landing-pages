@@ -1,5 +1,5 @@
-import { defineField, defineArrayMember } from 'sanity';
-import { ClockIcon } from '@sanity/icons';
+import { defineArrayMember, defineField } from '@sanity/types';
+import { ClockIcon } from '@sanity/icons/Clock';
 import { keys, mapEntries, type Nil } from '@seedcompany/common';
 import { Case } from '@seedcompany/common/case';
 import type { DonationCadence as Cadence } from '~/graphql';
@@ -23,11 +23,7 @@ interface DonateDataShape {
 const presets = defineField({
   type: 'array',
   name: 'presets',
-  description: (
-    <span>
-      Predefined donation amounts for <i>this specific cadence</i>.
-    </span>
-  ),
+  description: 'Predefined donation amounts for this specific cadence.',
   of: [{ type: 'number', validation: (rule) => rule.greaterThan(0) }],
 });
 

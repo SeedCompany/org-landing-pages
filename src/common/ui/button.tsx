@@ -57,9 +57,7 @@ interface ButtonLoadingProps {
 }
 
 export interface ButtonProps
-  extends Omit<ComponentProps<'button'>, 'children'>,
-    ButtonVariantProps,
-    ButtonLoadingProps {
+  extends Omit<ComponentProps<'button'>, 'children'>, ButtonVariantProps, ButtonLoadingProps {
   asChild?: boolean;
   children?: ReactNode;
 }

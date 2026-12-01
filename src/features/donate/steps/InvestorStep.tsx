@@ -48,7 +48,9 @@ export const InvestorStep = ({
       amount: DonateInput.shape.amount,
       investor: z.pick(
         DonateInput.shape.investor,
-        Object.fromEntries(fields.map((f) => [f, true] as const)),
+        Object.fromEntries(fields.map((f) => [f, true] as const)) as Partial<
+          Record<(typeof fields)[number], true>
+        >,
       ),
     });
 
