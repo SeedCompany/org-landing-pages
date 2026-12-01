@@ -68,7 +68,7 @@ FROM env AS builder
 COPY --from=deps /app .
 COPY . .
 
-RUN yarn gql:gen && yarn sanity:gen && yarn build
+RUN yarn gql:gen && yarn sanity:gen && NODE_OPTIONS=--max-old-space-size=4096 yarn build
 
 # Clear all downloaded libraries to reduce image size
 RUN yarn cache clean --all
