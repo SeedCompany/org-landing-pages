@@ -1,4 +1,6 @@
-import { portableText } from '~/sanity';
+// Not from the `~/sanity` barrel: that also pulls in the Sanity client,
+// which @sanity/astro 4 doesn't let the bundler drop from client islands.
+import * as portableText from '~/sanity/portableText';
 import { Accordion } from './ui';
 
 type PortableText = Parameters<typeof portableText.toHTML>[0];

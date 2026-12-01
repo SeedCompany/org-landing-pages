@@ -1,5 +1,4 @@
 ---
-import type { Campaign } from '../../../pages/campaigns/campaignBySlug.groq';
 import { campaignBySlug } from '../../../pages/campaigns/campaignBySlug.groq';
 import { sanityClient as sanity } from 'sanity:client';
 import Hero from './_components/Hero.astro';
@@ -8,7 +7,13 @@ import Footer from '~/layouts/main/Footer.astro';
 import HoustonFAQ from './_components/HoustonFAQ.astro';
 import { portableText } from '~/sanity';
 import { DonationForm, getDonationProps } from '~/features/donate';
-const campaign: Campaign = await sanity.fetch(campaignBySlug, { slug: 'houstons-first' });
+const campaign = await sanity.fetch(campaignBySlug, { slug: 'houstons-first' });
+if (!campaign) {
+  return new Response(null, {
+    status: 404,
+    statusText: 'Not Found',
+  });
+}
 ---
 
 <MainLayout title={campaign.pageTitle!}>
