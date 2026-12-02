@@ -54,6 +54,7 @@ export const partnerBySlug =
   },
   faqs[] { template, question, answer },
   sfCode,
+  giftDesignationId,
   donationForm {
     ...,
     giveByMail {
