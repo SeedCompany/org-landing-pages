@@ -1,24 +1,19 @@
 import node from '@astrojs/node';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
+import babel from '@rolldown/plugin-babel';
 import sanity from '@sanity/astro';
 import icon from 'astro-icon';
-import { defineConfig } from 'astro/config';
+import { defineConfig, sessionDrivers } from 'astro/config';
 import { env } from 'node:process';
 import { graphqlBabelPlugin as graphql } from './src/integrations/graphql/babel-plugin.js';
 import { posthogAstro as posthog } from './src/integrations/posthog/posthog.astro-plugin.js';
 
 export default defineConfig({
+  // Astro 7 defaults to 'jsx' whitespace rules; keep the HTML-aware compression
+  // we had so rendered output doesn't shift.
+  compressHTML: true,
   integrations: [
-    tailwind({
-      // We import tw base styles in global.css - do not duplicate
-      applyBaseStyles: false,
-    }),
-    react({
-      babel: {
-        plugins: [graphql],
-      },
-    }),
+    react(),
     sanity({
       projectId: env.PUBLIC_SANITY_PROJECT_ID,
       dataset: env.PUBLIC_SANITY_DATASET,
@@ -39,6 +34,16 @@ export default defineConfig({
     }),
   ],
   vite: {
+    build: {
+      // Vite 8 minifies CSS with Lightning CSS, which emits range media queries
+      // (`width>=768px`) for Astro's `esnext` client target. Safari/iOS < 16.4 ignores
+      // those, so keep the CSS browser floor we had before Astro 7.
+      cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'],
+    },
+    plugins: [
+      // @astrojs/react 7 dropped its `babel` option.
+      babel({ plugins: [graphql] }),
+    ],
     optimizeDeps: {
       // Found late by the dev server. A late find triggers a re-optimize and stale chunk names.
       include: ['@sanity/client', 'zod/v4/core'],
@@ -50,11 +55,10 @@ export default defineConfig({
   }),
   session: {
     ...(env.REDIS_URL && {
-      driver: 'redis',
-      options: {
+      driver: sessionDrivers.redis({
         url: env.REDIS_URL,
         base: env.REDIS_NS,
-      },
+      }),
     }),
   },
 });
