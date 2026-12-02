@@ -81,6 +81,10 @@ const hasCustomReceiptMessage = Boolean(
 );
 
 const hasCustomReceiptImage = Boolean(campaignData.receiptImage?.asset?.url);
+
+// A blank ID sends no intent, so the API uses the default designation.
+const giftDesignationId = campaignData.giftDesignationId?.trim();
+const intent = giftDesignationId ? { giftDesignationId } : undefined;
 ---
 
 <div class="form-card lg:min-w-96 p-5 rounded-lg shadow-lg z-10">
@@ -107,6 +111,7 @@ const hasCustomReceiptImage = Boolean(campaignData.receiptImage?.asset?.url);
       // Attribution: send the Salesforce short code as the referrer, mirroring the
       // (proven) Watermark page so donations land on the correct campaign.
       telemetry: { referrer: campaignData.sfCode ?? undefined },
+      intent,
     }}
     disableDialog={disableDialog}
     client:load

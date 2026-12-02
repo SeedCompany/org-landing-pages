@@ -1,7 +1,7 @@
 import { type ComponentProps, type ReactNode, useEffect, useState } from 'react';
 import { Button } from '~/common/ui';
 import { DonationForm as NewDonationForm } from '~/features/donate';
-import { type Telemetry } from '~/graphql';
+import { type DonationIntent, type Telemetry } from '~/graphql';
 import { CampaignEndedModal } from './CampaignEndedModal.tsx';
 
 export type InvestorType = 'both' | 'individual' | 'organization';
@@ -41,6 +41,8 @@ export type PartnerDonateProps = {
   /** Campaign path to return to after donating; drives the thank-you page auto-redirect. */
   returnPath?: string;
   telemetry?: Telemetry;
+  /** Where the gifts go. Undefined uses the API defaults. */
+  intent?: DonationIntent;
   receipt: {
     /** Sent so the receipt email knows to use the campaign's custom receipt copy. */
     hasCustomMessage: boolean;
@@ -132,6 +134,7 @@ export const DonationForm = ({
                 : undefined
             }
             telemetry={formProps.telemetry}
+            intent={formProps.intent}
             receipt={formProps.receipt}
           />
         </>
