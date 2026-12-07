@@ -321,6 +321,7 @@ export default defineType({
     { name: 'faq', title: 'FAQs' },
     { name: 'donationForm', title: 'Donation Form' },
     { name: 'settings', title: 'Settings' },
+    { name: 'salesforce', title: 'Salesforce' },
     { name: 'receipt', title: 'Receipt' },
     { name: 'theme', title: 'Theme' },
   ],
@@ -355,9 +356,17 @@ export default defineType({
       name: 'sfCode',
       title: 'Salesforce Code',
       type: 'string',
-      group: 'settings',
+      group: 'salesforce',
       description: 'The unique short code for this campaign in Salesforce.',
       validation: (Rule) => Rule.required(),
+    }),
+    defineField({
+      name: 'giftDesignationId',
+      title: 'Gift Designation ID',
+      type: 'string',
+      group: 'salesforce',
+      description:
+        'Optional. The Salesforce Gift Designation ID that gets the gifts (for example, the All Access Fund). Leave blank to use the default designation. The API must allow this ID, or donations fail.',
     }),
     defineField({
       name: 'campaignStartDate',
