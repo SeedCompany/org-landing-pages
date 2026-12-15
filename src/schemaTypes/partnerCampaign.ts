@@ -253,6 +253,26 @@ const socialShareField = defineField({
   ],
 });
 
+// Salesforce Gift Designation IDs are whitelisted in SeedCompany/seed-ap via the SALESFORCE_DONATION_ALLOWED_GIFT_DESIGNATIONS var.
+// Any new values here **MUST** be added to seed-api stacks in SeedCompany/infra first.
+const giftDesignationOptions = [{ title: 'All Access Fund', value: '6gdVp000000KblfIAC' }];
+
+const giftDesignationField = defineField({
+  name: 'giftDesignationId',
+  title: 'Custom Gift Designation',
+  type: 'string',
+  group: 'salesforce',
+  description:
+    'Optional. The Salesforce fund that gets the gifts. Leave empty to use the default designation, the Global Translation Fund',
+  options: { layout: 'dropdown', list: giftDesignationOptions },
+  validation: (Rule) =>
+    Rule.custom((designationId: string | undefined) => {
+      if (!designationId) return true;
+      if (giftDesignationOptions.some((option) => option.value === designationId)) return true;
+      return `"${designationId}" is not a known fund. Select a fund from the list, or clear the field.`;
+    }),
+});
+
 const richTextBlock = {
   type: 'block',
   marks: {
@@ -360,14 +380,7 @@ export default defineType({
       description: 'The unique short code for this campaign in Salesforce.',
       validation: (Rule) => Rule.required(),
     }),
-    defineField({
-      name: 'giftDesignationId',
-      title: 'Gift Designation ID',
-      type: 'string',
-      group: 'salesforce',
-      description:
-        'Optional. The Salesforce Gift Designation ID that gets the gifts (for example, the All Access Fund). Leave blank to use the default designation. The API must allow this ID, or donations fail.',
-    }),
+    giftDesignationField,
     defineField({
       name: 'campaignStartDate',
       title: 'Campaign Start Date',
