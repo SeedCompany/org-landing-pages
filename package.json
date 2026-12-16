@@ -56,7 +56,7 @@
     "@urql/exchange-persisted": "^5.0.1",
     "@wojtekmaj/react-recaptcha-v3": "^0.1.4",
     "astro": "^5.18.1",
-    "astro-icon": "^1.1.5",
+    "astro-icon": "^1.2.0",
     "astro-social-share": "^2.2.0",
     "chart.js": "^4.4.9",
     "class-variance-authority": "^0.7.1",
